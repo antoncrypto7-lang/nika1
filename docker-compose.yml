@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    command: bash -lc "python -m app.main"
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - MODEL=${MODEL}
+      - TZ=${TZ}
+      - CHECKIN_HOUR=${CHECKIN_HOUR}
+    volumes:
+      - ./:/code
+    working_dir: /code
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
